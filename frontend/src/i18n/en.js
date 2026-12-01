@@ -4,7 +4,7 @@ export default {
   menu: {
     permissions: 'Permissions', roles: 'Roles', userInfos: 'User Information', auditLogs: 'Audit Logs', userLogs: 'User Logs',
     dashboard: 'Dashboard', documents: 'Documents', inbox: 'My Inbox', comments: 'Comments',
-    userManagement: 'User management', users: 'Users', userAlerts: 'User Alerts',
+    userManagement: 'User management', users: 'Users', userAlerts: 'User Alerts', workflowTemplates: 'Workflow templates',
     settings: 'Settings', departments: 'Department', titles: 'Title', positions: 'Positions',
     categories: 'Categories', organisations: 'Organisations', documentTypes: 'Document Type',
     staff: 'Staff', appSettings: 'App Settings', changePassword: 'Change password', logout: 'Logout',
@@ -44,6 +44,7 @@ export default {
     dateline: 'Dateline', dateComplete: 'Date Complete', complete: 'Complete', closedDoc: 'Close document',
     createdBy: 'Registered by', createdAt: 'Registered at', status: 'Status', currentStep: 'Currently with',
     dropFiles: 'Drop files here to upload', orClick: 'or click to choose files', writing: 'Writing',
+    maxFileSize: 'Maximum size: {size} MB per file', fileTooLarge: 'The following files exceed the 15 MB limit:',
     autoCode: 'Leave empty to generate automatically', addReviewer: 'Add', moveUp: 'Move up', moveDown: 'Move down',
     chooseBoss: '-- Choose the Boss --', flowHint: 'The document goes to each person in this order, then to the Boss who completes and signs.',
     statuses: { draft: 'Draft', in_review: 'In review', returned: 'Returned', completed: 'Completed', closed: 'Closed' },
@@ -65,6 +66,7 @@ export default {
       reviewer_added: 'Reviewer added',
       comment_edited: 'Comment edited', removed_reviewer: 'Reviewer removed',
     },
+    workflow: { title: 'Shared workflow templates', name: 'Template name', applyTemplate: 'Use a workflow template' },
   },
   comment: {
     add: 'Add Comment', addHint: 'The person is added to the flow just before the Boss. Tick Submit if the comment is already given.', searchDocument: 'Type a document code to search...',

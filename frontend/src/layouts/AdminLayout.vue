@@ -118,7 +118,7 @@ const route = useRoute()
 const router = useRouter()
 
 const collapsed = ref(window.innerWidth < 900)
-const userPaths = ['/permissions', '/roles', '/users', '/user-infos', '/audit-logs', '/user-logs']
+const userPaths = ['/permissions', '/roles', '/users', '/user-infos', '/workflow-templates', '/audit-logs', '/user-logs']
 const open = reactive({ users: userPaths.includes(route.path), settings: route.path.startsWith('/settings') })
 const alerts = reactive({ unread: 0, items: [] })
 const dash = reactive({ my_turn: 0 })
@@ -129,6 +129,7 @@ const userMenu = [
   { to: '/roles', label: 'menu.roles', icon: 'bi-briefcase-fill', perm: 'role_access' },
   { to: '/users', label: 'menu.users', icon: 'bi-person-fill', perm: 'user_access' },
   { to: '/user-infos', label: 'menu.userInfos', icon: 'bi-person-vcard-fill', perm: 'user_info_access' },
+  { to: '/workflow-templates', label: 'menu.workflowTemplates', icon: 'bi-diagram-3-fill', perm: 'user_management_access' },
   { to: '/audit-logs', label: 'menu.auditLogs', icon: 'bi-file-earmark-text-fill', perm: 'audit_log_access' },
   { to: '/user-logs', label: 'menu.userLogs', icon: 'bi-file-earmark-fill', perm: 'user_log_access' },
 ]

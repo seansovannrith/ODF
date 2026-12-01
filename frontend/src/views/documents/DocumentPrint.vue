@@ -15,7 +15,7 @@
       </div>
 
       <div class="head-row">
-        <div class="org">
+        <div class="org" >
           <div>{{ brand.ministry_kh }}</div>
           <div class="org-box">
             <img v-if="brand.logo_url" :src="brand.logo_url" alt="" class="org-logo" />
@@ -106,7 +106,7 @@ onMounted(async () => {
 .kingdom .moul { font-size: 17px; }
 .kingdom .small-moul { font-size: 15px; }
 .kingdom-line { width: 120px; margin: 4px auto 0; border-top: 1px solid #000; }
-.head-row { display: flex; justify-content: space-between; margin-top: 14px; }
+.head-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px;}
 .org-box { display: inline-block; border: 1.5px solid #000; padding: 6px 14px; text-align: center; margin-top: 4px; }
 .org-logo { height: 46px; display: block; margin: 0 auto 2px; }
 .org-kh { font-size: 15px; line-height: 1.6; }
@@ -116,12 +116,13 @@ onMounted(async () => {
 .p-comment { margin-bottom: 8px; }
 .p-head { display: flex; justify-content: space-between; align-items: baseline; }
 .p-date { font-family: Arial, sans-serif; font-size: 12px; }
+.sign-area .p-date { display: block; margin: 60px 0 40px; }
 .p-body { padding-left: 28px; }
-.boss-block { margin-top: 18px; }
-.boss-position { text-align: center; font-size: 17px; margin-bottom: 6px; }
-.sign-area { text-align: center; margin-left: auto; width: 55%; margin-top: 6px; }
-.print-signature { max-height: 90px; max-width: 220px; display: block; margin: 4px auto; }
-.sign-space { height: 70px; }
+.boss-block { margin-top: 10px; }
+.boss-position { text-align: center; font-size: 17px; margin-bottom: 10px; }
+.sign-area { text-align: center; margin-left: 65%; width: 55%; margin-top: 10px; }
+.print-signature { max-height: 90px; max-width: 220px; display: block; margin: 2px auto; }
+.sign-space { height: 10px; }
 .rich :deep(ul) { margin-bottom: 0; }
 @media print {
   @page { size: A4; margin: 0; }

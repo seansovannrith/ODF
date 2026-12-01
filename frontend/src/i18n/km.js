@@ -4,7 +4,7 @@ export default {
   menu: {
     permissions: 'សិទ្ធិ', roles: 'តួនាទីប្រព័ន្ធ', userInfos: 'ព័ត៌មានអ្នកប្រើប្រាស់', auditLogs: 'កំណត់ហេតុសវនកម្ម', userLogs: 'សកម្មភាពអ្នកប្រើប្រាស់',
     dashboard: 'ផ្ទាំងគ្រប់គ្រង', documents: 'ឯកសារ', inbox: 'ឯកសាររង់ចាំខ្ញុំ', comments: 'យោបល់',
-    userManagement: 'គ្រប់គ្រងអ្នកប្រើប្រាស់', users: 'អ្នកប្រើប្រាស់', userAlerts: 'ការជូនដំណឹង',
+    userManagement: 'គ្រប់គ្រងអ្នកប្រើប្រាស់', users: 'អ្នកប្រើប្រាស់', userAlerts: 'ការជូនដំណឹង', workflowTemplates: 'គំរូលំហូរការងារ',
     settings: 'ការកំណត់', departments: 'ផ្នែក', titles: 'ងារ', positions: 'តួនាទី',
     categories: 'ប្រភេទ', organisations: 'ស្ថាប័ន', documentTypes: 'ប្រភេទឯកសារ',
     staff: 'បុគ្គលិក', appSettings: 'ការកំណត់កម្មវិធី', changePassword: 'ប្តូរពាក្យសម្ងាត់', logout: 'ចាកចេញ',
@@ -44,6 +44,7 @@ export default {
     dateline: 'កាលកំណត់', dateComplete: 'កាលបរិច្ឆេទបញ្ចប់', complete: 'បានបញ្ចប់', closedDoc: 'បិទឯកសារ',
     createdBy: 'អ្នកបញ្ចូលឯកសារ', createdAt: 'កាលបរិច្ឆេទបញ្ចូលឯកសារ', status: 'ស្ថានភាព', currentStep: 'ស្ថិតនៅ',
     dropFiles: 'ទម្លាក់ឯកសារនៅទីនេះដើម្បីផ្ទុកឡើង', orClick: 'ឬចុចដើម្បីជ្រើសរើសឯកសារ', writing: 'សរសេរ',
+    maxFileSize: 'ទំហំអតិបរមា៖ {size} MB សម្រាប់មួយឯកសារ', fileTooLarge: 'ឯកសារខាងក្រោមលើសពីកម្រិត 15 MB:',
     autoCode: 'ទុកទទេដើម្បីបង្កើតដោយស្វ័យប្រវត្តិ', addReviewer: 'បន្ថែម', moveUp: 'ឡើងលើ', moveDown: 'ចុះក្រោម',
     chooseBoss: '-- ជ្រើសរើសថ្នាក់ដឹកនាំ --', flowHint: 'ឯកសារនឹងបញ្ជូនទៅម្នាក់ៗតាមលំដាប់នេះ ហើយចុងក្រោយទៅថ្នាក់ដឹកនាំដើម្បីសម្រេច និងចុះហត្ថលេខា។',
     statuses: { draft: 'សេចក្តីព្រាង', in_review: 'កំពុងពិនិត្យ', returned: 'បានបញ្ជូនត្រឡប់', completed: 'បានបញ្ចប់', closed: 'បានបិទ' },
@@ -65,6 +66,7 @@ export default {
       reviewer_added: 'បន្ថែមអ្នកមានយោបល់',
       comment_edited: 'កែប្រែយោបល់', removed_reviewer: 'ដកអ្នកមានយោបល់ចេញ',
     },
+    workflow: { title: 'គំរូលំហូរការងាររួម', name: 'ឈ្មោះគំរូ', applyTemplate: 'ប្រើគំរូលំហូរការងារ' },
   },
   comment: {
     add: 'បន្ថែមយោបល់', addHint: 'អ្នកនេះនឹងត្រូវបានបញ្ចូលក្នុងលំហូរ មុនថ្នាក់ដឹកនាំ។ សូមធីក បានបញ្ជូន ប្រសិនបើមានយោបល់រួចហើយ។', searchDocument: 'វាយលេខកូដឯកសារដើម្បីស្វែងរក...',

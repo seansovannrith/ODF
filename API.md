@@ -158,6 +158,26 @@ documents respect the caller's document visibility.
 `GET /lookups` returns `departments`, `titles`, `positions`, `categories`,
 `organisations`, `document_types`, active `users`, and `approver_ids`.
 
+### Shared workflow templates
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| `GET` | `/workflow-templates` | `document_create` or `user_management_access` | List shared templates for applying to a new document |
+| `POST` | `/workflow-templates` | `user_management_access` | Create a template |
+| `PUT` | `/workflow-templates/{workflowTemplate}` | `user_management_access` | Update a template |
+| `DELETE` | `/workflow-templates/{workflowTemplate}` | `user_management_access` | Delete a template |
+
+Create/update JSON fields: `name` (required, unique, max 100 characters),
+`reviewer_ids` (required ordered array of existing user IDs), and
+`final_approver_id` (required existing user with `document_approve_access`).
+The final approver cannot also appear in the reviewer list. Template selection
+in the document form copies these flow choices into the regular document
+creation request; templates do not change document permissions.
+
+Deadline reminder emails are sent by the Laravel scheduler rather than by a
+request endpoint. See the README for timing, delivery configuration, and the
+default log mailer.
+
 ### Alert administration
 
 | Method | Path | Access | Body / result |

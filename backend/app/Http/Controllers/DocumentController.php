@@ -228,7 +228,7 @@ class DocumentController extends Controller
             'reviewers.*' => 'integer|exists:users,id',
             'final_approver_id' => [$document ? 'nullable' : 'required', 'integer', 'exists:users,id'],
             'attachments' => 'nullable|array',
-            'attachments.*' => 'file|max:51200',
+            'attachments.*' => 'file|max:15360',
         ]);
 
         if (! empty($data['final_approver_id'])) {
@@ -250,6 +250,6 @@ class DocumentController extends Controller
         $year = now()->year;
         $count = Document::withTrashed()->whereYear('created_at', $year)->count() + 1;
 
-        return $count.'កម/'.$year;
+        return $count.'org/'.$year;
     }
 }

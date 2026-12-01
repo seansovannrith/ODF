@@ -31,6 +31,13 @@
       <fieldset class="flow-box mb-3" :disabled="locked">
         <legend>{{ t('doc.flow') }}</legend>
         <p class="small text-muted mb-2"><i class="bi bi-info-circle"></i> {{ t('doc.flowHint') }}</p>
+        <div v-if="!id && templates.length" class="mb-3">
+          <label class="form-label">{{ t('workflow.applyTemplate') }}</label>
+          <select v-model="selectedTemplateId" class="form-select" @change="applyTemplate">
+            <option value="">{{ t('common.choose') }}</option>
+            <option v-for="template in templates" :key="template.id" :value="template.id">{{ template.name }}</option>
+          </select>
+        </div>
         <label class="form-label">{{ t('doc.commenters') }}</label>
         <ReviewerPicker v-model="form.reviewers" :users="lookups.users" :exclude="form.final_approver_id ? [form.final_approver_id] : []" :approver-ids="lookups.approver_ids || []" />
 
@@ -56,7 +63,7 @@
             <button type="button" class="btn btn-link btn-sm text-danger p-0" @click="removeAttachment(a)"><i class="bi bi-trash"></i></button>
           </li>
         </ul>
-        <FileDrop v-model="files" />
+        <FileDrop v-model="files" :max-mb="15" @rejected="handleRejected" />
       </div>
 
       <div class="row">
@@ -128,6 +135,8 @@ const existing = ref([])
 const locked = ref(false) // flow can't change once the Boss completed
 const busy = ref(false)
 const error = ref('')
+const templates = ref([])
+const selectedTemplateId = ref('')
 
 // only users whose role has the document_approve_access permission can be the Boss
 const bosses = computed(() => lookups.users.filter((u) => (lookups.approver_ids || []).includes(u.id)))
@@ -137,6 +146,12 @@ onMounted(async () => {
   if (!props.id) {
     form.document_type_id = lookups.document_types[0]?.id ?? null
     if (bosses.value.length === 1) form.final_approver_id = bosses.value[0].id
+    try {
+      const { data } = await http.get('/workflow-templates')
+      templates.value = data
+    } catch (e) {
+      toast.error(errorMessage(e, t('common.error')))
+    }
     return
   }
   const { data } = await http.get(`/documents/${props.id}`)
@@ -150,6 +165,13 @@ onMounted(async () => {
     reviewers: d.comments.filter((c) => !c.is_final && c.status !== 'done').map((c) => c.user_id),
     final_approver_id: d.comments.find((c) => c.is_final)?.user_id ?? null,
   })
+
+  function applyTemplate() {
+    const template = templates.value.find((item) => item.id === Number(selectedTemplateId.value))
+    if (!template) return
+    form.reviewers = template.reviewer_ids.map(Number)
+    form.final_approver_id = Number(template.final_approver_id)
+  }
   existing.value = d.attachments
   locked.value = d.is_complete
 })
@@ -178,5 +200,9 @@ async function removeAttachment(a) {
   if (!confirm(t('common.confirmDelete'))) return
   await http.delete(`/attachments/${a.id}`)
   existing.value = existing.value.filter((x) => x.id !== a.id)
+}
+
+function handleRejected(files) {
+  toast.error(`${t('doc.fileTooLarge')} ${files.map((file) => file.name).join(', ')}`)
 }
 </script>

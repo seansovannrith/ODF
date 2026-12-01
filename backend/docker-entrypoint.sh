@@ -63,6 +63,11 @@ php artisan migrate --force
 php artisan db:seed --force
 [ -L public/storage ] || php artisan storage:link
 
-# 5. Serve the API
+# 5. Run the scheduler or serve the API
+if [ "${ODF_RUN_SCHEDULER:-0}" = "1" ]; then
+  echo "==> Deadline notification scheduler ready"
+  exec php artisan schedule:work
+fi
+
 echo "==> API ready on http://localhost:8000"
 exec php artisan serve --host=0.0.0.0 --port=8000

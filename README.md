@@ -90,6 +90,26 @@ Reviewer 1 ──comment──► Reviewer 2 ──comment──► … ──�
 5. When it reaches the Boss, they write the final decision and tick **Sign electronically**. Before that, the Boss must upload a signature image under *Change password*. Then they press **Complete**. They can also choose to close the document.
 6. **Print** opens an A4 page with the Kingdom header, the hospital box, every comment, and the Boss's signature. Use your browser's print dialog to print it or save it as a PDF.
 
+### Workflow templates, reminders, and saved views
+
+- Admins can manage shared reviewer-order and final-approver templates under **User management → Workflow templates**. Users who can register documents can apply a template when creating a document.
+- The scheduler emails the current reviewer once when an active document is within 24 hours of its deadline, then emails the document creator once after the deadline if it is still incomplete. The scheduler checks every 15 minutes. A document needs a current workflow step and a recipient with an email address.
+
+Email delivery is logged by default. To send real email, configure these variables in the root `.env` used by Docker Compose (do not commit credentials), then recreate the backend and scheduler:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-smtp-user
+MAIL_PASSWORD=your-smtp-password
+MAIL_SCHEME=smtp
+MAIL_FROM_ADDRESS=odf@your-domain.example
+MAIL_FROM_NAME=ODF
+```
+
+For implicit TLS, use your provider's TLS port and set `MAIL_SCHEME=smtps`. Check delivery and failures with `docker compose logs scheduler`.
+
 The icons under each comment work as follows:
 
 * ✕ removes a person from the flow (admin and secretary only).

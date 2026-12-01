@@ -55,11 +55,51 @@ services:
       DB_PASSWORD: odf_secret
       APP_URL: http://localhost:8000
       FRONTEND_URL: http://localhost:5173
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_HOST: ${MAIL_HOST:-127.0.0.1}
+      MAIL_PORT: ${MAIL_PORT:-2525}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SCHEME: ${MAIL_SCHEME:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-odf@example.test}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-ODF}
     volumes:
       # uploaded attachments, signatures, logo and the app key live here
       - backend_storage:/var/www/html/storage/app
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/up >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  scheduler:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: odf
+      DB_USERNAME: odf
+      DB_PASSWORD: odf_secret
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:5173
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_HOST: ${MAIL_HOST:-127.0.0.1}
+      MAIL_PORT: ${MAIL_PORT:-2525}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SCHEME: ${MAIL_SCHEME:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-odf@example.test}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-ODF}
+      ODF_RUN_SCHEDULER: "1"
+    volumes:
+      - backend_storage:/var/www/html/storage/app
 
   # ---------- Vue frontend  (http://localhost:5173) ----------
   frontend:

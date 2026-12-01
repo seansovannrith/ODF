@@ -12,10 +12,10 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER=1 \
     COMPOSER_MEMORY_LIMIT=-1
 
-# Allow uploads of scanned documents up to 50 MB
+# Allow uploads of scanned documents up to 15 MB per file
 RUN { \
-      echo "upload_max_filesize=50M"; \
-      echo "post_max_size=60M"; \
+      echo "upload_max_filesize=15M"; \
+      echo "post_max_size=20M"; \
       echo "memory_limit=512M"; \
       echo "date.timezone=Asia/Phnom_Penh"; \
     } > /usr/local/etc/php/conf.d/odf.ini

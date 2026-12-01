@@ -48,6 +48,7 @@ const routes = [
       { path: 'roles', name: 'roles', component: CrudPage, props: { resourceKey: 'roles' }, meta: { permission: 'role_access' } },
       { path: 'users', name: 'users', component: CrudPage, props: { resourceKey: 'users' }, meta: { permission: 'user_access' } },
       { path: 'user-infos', name: 'user-infos', component: CrudPage, props: { resourceKey: 'user-infos' }, meta: { permission: 'user_info_access' } },
+      { path: 'workflow-templates', name: 'workflow-templates', component: () => import('@/views/WorkflowTemplateList.vue'), meta: { permission: 'user_management_access' } },
       { path: 'audit-logs', name: 'audit-logs', component: () => import('@/views/logs/AuditLogList.vue'), meta: { permission: 'audit_log_access' } },
       { path: 'user-logs', name: 'user-logs', component: () => import('@/views/logs/UserLogList.vue'), meta: { permission: 'user_log_access' } },
       { path: 'user-alerts', name: 'user-alerts', component: () => import('@/views/AlertList.vue'), meta: { permission: 'user_alert_access' } },

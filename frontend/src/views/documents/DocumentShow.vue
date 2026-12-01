@@ -46,7 +46,7 @@
                   </button>
                 </div>
                 <div v-if="perm.can_upload" class="mt-2">
-                  <FileDrop v-model="newFiles" />
+                  <FileDrop v-model="newFiles" :max-mb="15" @rejected="handleRejected" />
                   <button v-if="newFiles.length" class="btn btn-sm btn-primary mt-2" @click="uploadFiles">{{ t('doc.uploadMore') }}</button>
                 </div>
               </td>
@@ -252,6 +252,9 @@ function uploadFiles() {
     await http.post(`/documents/${props.id}/attachments`, toFormData({ attachments: newFiles.value }))
     newFiles.value = []
   })
+}
+function handleRejected(files) {
+  toast.error(`${t('doc.fileTooLarge')} ${files.map((file) => file.name).join(', ')}`)
 }
 function startEdit(c) { editing.value = c.id; editText.value = c.comment || '' }
 function saveEdit(c) { run(async () => { await http.put(`/comments/${c.id}`, { comment: editText.value }); editing.value = null }) }

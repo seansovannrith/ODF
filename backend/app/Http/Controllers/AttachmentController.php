@@ -29,7 +29,7 @@ class AttachmentController extends Controller
         $isMyTurn = $document->comments()->where('user_id', $user->id)->where('status', 'current')->exists();
         abort_unless($user->can('document_edit') || $isMyTurn, 403);
 
-        $request->validate(['attachments' => 'required|array', 'attachments.*' => 'file|max:51200']);
+        $request->validate(['attachments' => 'required|array', 'attachments.*' => 'file|max:15360']);
         static::storeFiles($request, $document);
         $document->log('attachment_added');
 

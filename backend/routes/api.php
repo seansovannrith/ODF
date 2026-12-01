@@ -13,6 +13,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserInfoController;
+use App\Http\Controllers\WorkflowTemplateController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,6 +47,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('lookups', LookupController::class);
     Route::get('dashboard', [DocumentController::class, 'dashboard']);
+    Route::get('workflow-templates', [WorkflowTemplateController::class, 'index']);
+    Route::post('workflow-templates', [WorkflowTemplateController::class, 'store']);
+    Route::put('workflow-templates/{workflowTemplate}', [WorkflowTemplateController::class, 'update']);
+    Route::delete('workflow-templates/{workflowTemplate}', [WorkflowTemplateController::class, 'destroy']);
 
     // Alerts (bell)
     Route::get('alerts/mine', [AlertController::class, 'mine']);
