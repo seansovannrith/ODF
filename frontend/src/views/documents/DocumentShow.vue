@@ -44,6 +44,9 @@
                   <button class="btn btn-success btn-xs ms-2" @click="downloadProtectedFile(`/attachments/${a.id}`, a.original_name)">
                     <i class="bi bi-download"></i>
                   </button>
+                  <small v-if="a.created_at" class="text-muted ms-2 text-nowrap" :title="t('doc.uploadedAt')">
+                    <i class="bi bi-clock"></i> {{ formatDate(a.created_at) }}
+                  </small>
                 </div>
                 <div v-if="perm.can_upload" class="mt-2">
                   <FileDrop v-model="newFiles" :max-mb="15" @rejected="handleRejected" />

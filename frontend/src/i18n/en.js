@@ -60,7 +60,7 @@ export default {
     closeAfter: 'Close the document after completing', returnTo: 'Return to', returnNote: 'Reason for returning',
     returnBtn: 'Send back', waiting: 'Waiting', current: 'Their turn', done: 'Done', signed: 'Signed',
     noSignature: 'Upload your signature in Change password / Profile before signing.',
-    uploadMore: 'Upload more files', confirmComplete: 'Complete this document?',
+    uploadMore: 'Upload more files', uploadedAt: 'Uploaded at', confirmComplete: 'Complete this document?',
     confirmReset: 'Re-open this step? Everyone after it will need to comment again.',
     confirmRemove: 'Remove this person from the flow?', editComment: 'Edit comment',
     printTitle: 'Note for presentation', kingdom: 'Kingdom of Cambodia', nation: 'Nation Religion King',

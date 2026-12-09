@@ -60,6 +60,7 @@
             <i class="bi bi-paperclip"></i>
             <a href="#" @click.prevent="downloadProtectedFile(`/attachments/${a.id}`, a.original_name)">{{ a.original_name }}</a>
             <small class="text-muted">({{ fileSize(a.size) }})</small>
+            <small v-if="a.created_at" class="text-muted text-nowrap" :title="t('doc.uploadedAt')"><i class="bi bi-clock"></i> {{ formatDate(a.created_at) }}</small>
             <button type="button" class="btn btn-link btn-sm text-danger p-0" @click="removeAttachment(a)"><i class="bi bi-trash"></i></button>
           </li>
         </ul>
@@ -116,7 +117,7 @@ import { useToast } from '@/stores/toast'
 import RichEditor from '@/components/RichEditor.vue'
 import ReviewerPicker from '@/components/ReviewerPicker.vue'
 import FileDrop from '@/components/FileDrop.vue'
-import { fileSize, ln, downloadProtectedFile, toInputDateTime } from '@/utils/helpers'
+import { fileSize, formatDate, ln, downloadProtectedFile, toInputDateTime } from '@/utils/helpers'
 
 const props = defineProps({ id: { type: [String, Number], default: null } })
 const { t } = useI18n()
