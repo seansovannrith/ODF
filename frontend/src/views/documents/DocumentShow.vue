@@ -20,9 +20,9 @@
         <table class="table table-bordered table-striped detail-table mb-0">
           <tbody>
             <tr><th>{{ t('doc.letterNo') }}</th><td>{{ doc.letter_no || t('doc.none') }}</td></tr>
-            <tr><th>{{ t('doc.incomingCode') }}</th><td>{{ doc.incoming_code }}</td></tr>
-            <tr><th>{{ t('doc.documentCode') }}</th><td>{{ doc.document_code }}</td></tr>
-            <tr><th>{{ t('doc.from') }}</th><td>{{ doc.from_source }}</td></tr>
+            <tr><th>{{ t('doc.incomingCode') }}</th><td>{{ doc.incoming_code || t('doc.none') }}</td></tr>
+            <tr><th>{{ t('doc.documentCode') }}</th><td>{{ doc.document_code || t('doc.none') }}</td></tr>
+            <tr><th>{{ t('doc.from') }}</th><td>{{ doc.from_source || t('doc.none') }}</td></tr>
             <tr><th>{{ t('doc.description') }}</th><td class="rich" v-html="doc.description"></td></tr>
             <tr>
               <th>{{ t('doc.commenters') }}</th>

@@ -13,6 +13,12 @@ export default {
     emailOrUsername: 'អ៊ីមែល ឬ ឈ្មោះអ្នកប្រើ', codeHint: 'បញ្ចូលលេខកូដ ៦ ខ្ទង់ពីកម្មវិធីផ្ទៀងផ្ទាត់',
     login: 'ចូលប្រើប្រាស់', email: 'អ៊ីមែល', password: 'ពាក្យសម្ងាត់', remember: 'ចងចាំខ្ញុំ',
     forgot: 'ភ្លេចពាក្យសម្ងាត់? សូមទាក់ទងអ្នកគ្រប់គ្រងប្រព័ន្ធ។', failed: 'ការចូលបរាជ័យ',
+    subtitle: 'សូមចូលគណនីរបស់អ្នក', emailPlaceholder: 'សូមបញ្ចូលអ៊ីមែល ឬ ឈ្មោះអ្នកប្រើ', passwordPlaceholder: 'សូមបញ្ចូលពាក្យសម្ងាត់',
+    showPassword: 'បង្ហាញពាក្យសម្ងាត់', hidePassword: 'លាក់ពាក្យសម្ងាត់', codeTitle: 'ការផ្ទៀងផ្ទាត់ពីរជំហាន',
+    heroTitle: 'រាល់ឯកសារ ទៅដល់អ្នកពាក់ព័ន្ធ ទាន់ពេលវេលា។',
+    heroText: 'ចុះបញ្ជីលិខិតចូល និងលិខិតចេញ បញ្ជូនតាមលំហូរការអនុម័ត និងតាមដានគ្រប់ជំហាននៅកន្លែងតែមួយ។',
+    heroInbox: 'ឯកសាររង់ចាំខ្ញុំ', heroWorkflow: 'លំហូរការអនុម័ត', heroPending: 'រង់ចាំអ្នក', heroApproved: 'បានអនុម័ត', heroDraft: 'សេចក្តីព្រាង',
+    heroIncoming: 'លិខិតចូល', heroOutgoing: 'លិខិតចេញ', heroToday: 'ថ្ងៃនេះ',
   },
   common: {
     add: 'បន្ថែម', save: 'រក្សាទុក', cancel: 'បោះបង់', close: 'បិទ', view: 'មើល', edit: 'កែប្រែ', delete: 'លុប',

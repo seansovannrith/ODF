@@ -13,6 +13,12 @@ export default {
     emailOrUsername: 'Email or username', codeHint: 'Enter the 6-digit code from your authenticator app',
     login: 'Login', email: 'Email', password: 'Password', remember: 'Remember me',
     forgot: 'Forgot your password? Please contact the administrator.', failed: 'Login failed',
+    subtitle: 'Sign in to your account', emailPlaceholder: 'Enter your email or username', passwordPlaceholder: 'Enter your password',
+    showPassword: 'Show password', hidePassword: 'Hide password', codeTitle: 'Two-step verification',
+    heroTitle: 'Every document, on the right desk, on time.',
+    heroText: 'Register incoming and outgoing letters, route them through approval workflows and track every step in one place.',
+    heroInbox: 'My Inbox', heroWorkflow: 'Approval workflow', heroPending: 'Waiting for you', heroApproved: 'Approved', heroDraft: 'Draft',
+    heroIncoming: 'Incoming', heroOutgoing: 'Outgoing', heroToday: 'Today',
   },
   common: {
     add: 'Add', save: 'Save', cancel: 'Cancel', close: 'Close', view: 'View', edit: 'Edit', delete: 'Delete',

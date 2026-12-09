@@ -244,7 +244,7 @@ class DocumentController extends Controller
         return $data;
     }
 
-    /** e.g. 2388កម/2026 – running number per year. */
+    /** e.g. 2388org/2026 – running number per year. */
     protected function nextIncomingCode(): string
     {
         $year = now()->year;

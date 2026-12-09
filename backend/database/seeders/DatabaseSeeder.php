@@ -148,7 +148,7 @@ class DatabaseSeeder extends Seeder
             auth()->setUser($secretary);
             $doc = Document::create([
                 'letter_no' => null,
-                'incoming_code' => '2355កម/2026',
+                'incoming_code' => '2355org/2026',
                 'document_code' => '52-59-0040',
                 'from_source' => 'កងវិស្វកម្មតេជោ ហ៊ុន សែន សៀមរាប',
                 'description' => '<p>កម្មវត្ថុ: សំណើសុំការពិនិត្យ និងសម្រេចការស្នើសុំបិទផ្លូវលេខ៨០ ជាប់ស្ថានទូតបារាំង ដើម្បីយកទីតាំងស្ទូចម៉ាស៊ីន។</p>',
