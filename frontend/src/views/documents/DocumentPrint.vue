@@ -1,5 +1,5 @@
 <template>
-  <div class="print-wrap">
+  <div class="print-wrap" data-bs-theme="light">
     <div class="print-toolbar no-print">
       <LanguageSwitch />
       <button class="btn btn-primary" @click="print"><i class="bi bi-printer"></i> {{ t('common.print') }} / {{ t('common.pdf') }}</button>

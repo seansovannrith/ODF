@@ -1,20 +1,20 @@
 <template>
-  <div class="odf-shell" :class="{ collapsed }">
-    <!-- Sidebar (AdminLTE style) -->
+  <div class="odf-shell" :class="{ collapsed: collapsed && !isMobile, 'mobile-open': mobileOpen && isMobile }">
+    <div class="sidebar-backdrop" @click="mobileOpen = false"></div>
+
+    <!-- Sidebar -->
     <aside class="odf-sidebar">
-      <RouterLink to="/dashboard" class="brand">
-        <img :src="lookups.branding.logo_url || appLogo" :alt="lookups.branding.app_name || 'ODF'" class="brand-logo" />
-        <span class="brand-text">{{ lookups.branding.app_name || 'ODF' }}</span>
+      <RouterLink to="/dashboard" class="brand" :title="appName">
+        <img :src="lookups.branding.logo_url || appLogo" :alt="appName" class="brand-logo" />
+        <span class="brand-text">
+          <b>{{ appName }}</b>
+          <small>{{ t('app.fullName') }}</small>
+        </span>
       </RouterLink>
 
-      <div class="user-panel">
-        <AuthImage v-if="auth.user?.photo_url" :key="auth.user.photo_url" :url="auth.user.photo_url" class="avatar avatar-photo" :alt="ln(auth.user)" />
-        <span v-else class="avatar"><i class="bi bi-person-fill"></i></span>
-        <span class="name">{{ ln(auth.user) }}</span>
-      </div>
-
       <nav class="menu">
-        <RouterLink to="/dashboard"><i class="bi bi-speedometer2"></i><span>{{ t('menu.dashboard') }}</span></RouterLink>
+        <div class="menu-label">{{ t('menu.sectionMain') }}</div>
+        <RouterLink to="/dashboard"><i class="bi bi-grid-1x2"></i><span>{{ t('menu.dashboard') }}</span></RouterLink>
         <template v-if="auth.can('document_access')">
           <RouterLink :to="{ name: 'documents' }" active-class="" exact-active-class="" :class="{ active: route.path.startsWith('/documents') && route.query.tab !== 'inbox' }">
             <i class="bi bi-file-earmark-text"></i><span>{{ t('menu.documents') }}</span>
@@ -25,11 +25,13 @@
           </RouterLink>
         </template>
         <RouterLink v-if="auth.can('comment_access')" to="/comments"><i class="bi bi-chat-left-text"></i><span>{{ t('menu.comments') }}</span></RouterLink>
+        <RouterLink v-if="auth.can('user_alert_access')" to="/user-alerts"><i class="bi bi-bell"></i><span>{{ t('menu.userAlerts') }}</span></RouterLink>
 
+        <div v-if="auth.canAny(['user_management_access', 'setting_access'])" class="menu-label">{{ t('menu.sectionAdmin') }}</div>
         <template v-if="auth.can('user_management_access')">
           <a href="#" class="group" :class="{ open: open.users }" @click.prevent="open.users = !open.users">
             <i class="bi bi-people-fill"></i><span>{{ t('menu.userManagement') }}</span>
-            <i class="bi caret" :class="open.users ? 'bi-chevron-down' : 'bi-chevron-left'"></i>
+            <i class="bi bi-chevron-right caret"></i>
           </a>
           <div v-show="open.users" class="submenu">
             <template v-for="m in userMenu" :key="m.to">
@@ -41,7 +43,7 @@
         <template v-if="auth.can('setting_access')">
           <a href="#" class="group" :class="{ open: open.settings }" @click.prevent="open.settings = !open.settings">
             <i class="bi bi-gear-wide-connected"></i><span>{{ t('menu.settings') }}</span>
-            <i class="bi caret" :class="open.settings ? 'bi-chevron-down' : 'bi-chevron-left'"></i>
+            <i class="bi bi-chevron-right caret"></i>
           </a>
           <div v-show="open.settings" class="submenu">
             <template v-for="s in settingsMenu" :key="s.key">
@@ -50,23 +52,38 @@
           </div>
         </template>
 
-        <RouterLink v-if="auth.can('user_alert_access')" to="/user-alerts"><i class="bi bi-bell"></i><span>{{ t('menu.userAlerts') }}</span></RouterLink>
-        <RouterLink to="/profile/password"><i class="bi bi-key-fill"></i><span>{{ t('menu.changePassword') }}</span></RouterLink>
-        <a href="#" @click.prevent="logout"><i class="bi bi-box-arrow-right"></i><span>{{ t('menu.logout') }}</span></a>
+
+        <div class="menu-label">{{ t('menu.sectionAccount') }}</div>
+        <RouterLink to="/profile/password"><i class="bi bi-key"></i><span>{{ t('menu.changePassword') }}</span></RouterLink>
       </nav>
+
+      <div class="sidebar-user">
+        <AuthImage v-if="auth.user?.photo_url" :key="auth.user.photo_url" :url="auth.user.photo_url" class="avatar avatar-photo" :alt="ln(auth.user)" />
+        <span v-else class="avatar"><i class="bi bi-person-fill"></i></span>
+        <div>
+          <div class="name">{{ ln(auth.user) }}</div>
+          <small class="text-truncate">{{ auth.user?.email }}</small>
+        </div>
+        <button class="btn-icon" :title="t('menu.logout')" :aria-label="t('menu.logout')" @click="logout"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
     </aside>
 
     <!-- Main -->
     <div class="odf-main">
       <header class="odf-navbar">
-        <button class="btn btn-link text-secondary fs-4 p-0" @click="collapsed = !collapsed"><i class="bi bi-list"></i></button>
-        <div class="ms-auto d-flex align-items-center gap-3">
-          <LanguageSwitch />
-          <strong class="d-none d-md-inline">{{ ln(auth.user) }}</strong>
+        <button class="btn-icon" :aria-label="t('menu.toggle')" @click="toggleSidebar"><i class="bi bi-layout-sidebar"></i></button>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <LanguageSwitch class="d-none d-sm-inline-flex me-1" />
+          <button
+            class="btn-icon" :title="theme === 'dark' ? t('theme.light') : t('theme.dark')"
+            :aria-label="theme === 'dark' ? t('theme.light') : t('theme.dark')" @click="toggleTheme"
+          >
+            <i class="bi" :class="theme === 'dark' ? 'bi-sun' : 'bi-moon-stars'"></i>
+          </button>
 
           <div class="position-relative">
-            <button class="btn btn-link text-secondary p-0 position-relative" @click="toggleBell">
-              <i class="bi bi-bell fs-5"></i>
+            <button class="btn-icon" :aria-label="t('alert.plural')" @click.stop="toggleBell">
+              <i class="bi bi-bell"></i>
               <span v-if="alerts.unread" class="badge rounded-pill bg-danger bell-badge">{{ alerts.unread }}</span>
             </button>
             <div v-if="bellOpen" class="bell-menu shadow">
@@ -84,6 +101,12 @@
               </a>
             </div>
           </div>
+
+          <RouterLink to="/profile/password" class="nav-user text-reset text-decoration-none ms-1">
+            <AuthImage v-if="auth.user?.photo_url" :key="auth.user.photo_url" :url="auth.user.photo_url" class="avatar avatar-photo" :alt="ln(auth.user)" />
+            <span v-else class="avatar"><i class="bi bi-person-fill"></i></span>
+            <span class="name d-none d-md-inline">{{ ln(auth.user) }}</span>
+          </RouterLink>
         </div>
       </header>
 
@@ -92,15 +115,15 @@
       </main>
 
       <footer class="odf-footer">
-        <span>{{ lookups.branding.app_name }} © {{ t('app.rights') }}</span>
-        <strong>{{ t('app.version') }} 1.0</strong>
+        <span>© {{ new Date().getFullYear() }} {{ appName }}. {{ t('app.rights') }}</span>
+        <span>{{ t('app.version') }} 1.0</span>
       </footer>
     </div>
   </div>
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import http from '@/api/http'
@@ -109,6 +132,7 @@ import { useLookups } from '@/stores/lookups'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import AuthImage from '@/components/AuthImage.vue'
 import { ln, formatDate } from '@/utils/helpers'
+import { theme, toggleTheme } from '@/utils/theme'
 import appLogo from '@/assets/odf-logo.png'
 
 const { t, locale } = useI18n()
@@ -117,7 +141,18 @@ const lookups = useLookups()
 const route = useRoute()
 const router = useRouter()
 
-const collapsed = ref(window.innerWidth < 900)
+const appName = computed(() => lookups.branding.app_name || 'ODF')
+const MOBILE = 992
+const isMobile = ref(window.innerWidth < MOBILE)
+const collapsed = ref(localStorage.getItem('odf-sidebar') === 'mini')
+const mobileOpen = ref(false)
+function onResize() { isMobile.value = window.innerWidth < MOBILE }
+function toggleSidebar() {
+  if (isMobile.value) { mobileOpen.value = !mobileOpen.value; return }
+  collapsed.value = !collapsed.value
+  localStorage.setItem('odf-sidebar', collapsed.value ? 'mini' : 'full')
+}
+watch(() => route.fullPath, () => { mobileOpen.value = false })
 const userPaths = ['/permissions', '/roles', '/users', '/user-infos', '/workflow-templates', '/audit-logs', '/user-logs']
 const open = reactive({ users: userPaths.includes(route.path), settings: route.path.startsWith('/settings') })
 const alerts = reactive({ unread: 0, items: [] })
@@ -173,6 +208,10 @@ onMounted(() => {
   lookups.load()
   loadAlerts()
   poll = setInterval(loadAlerts, 60_000)
+  window.addEventListener('resize', onResize)
 })
-onBeforeUnmount(() => clearInterval(poll))
+onBeforeUnmount(() => {
+  clearInterval(poll)
+  window.removeEventListener('resize', onResize)
+})
 </script>

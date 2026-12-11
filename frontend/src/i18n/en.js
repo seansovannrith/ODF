@@ -2,6 +2,7 @@ export default {
   app: { name: 'ODF', fullName: 'Organization Document Flow', rights: 'All rights reserved.', version: 'Version' },
   lang: { km: 'ខ្មែរ', en: 'English', switch: 'Language' },
   menu: {
+    sectionMain: 'Main', sectionAdmin: 'Administration', sectionAccount: 'Account', toggle: 'Toggle menu',
     permissions: 'Permissions', roles: 'Roles', userInfos: 'User Information', auditLogs: 'Audit Logs', userLogs: 'User Logs',
     dashboard: 'Dashboard', documents: 'Documents', inbox: 'My Inbox', comments: 'Comments',
     userManagement: 'User management', users: 'Users', userAlerts: 'User Alerts', workflowTemplates: 'Workflow templates',
@@ -9,6 +10,7 @@ export default {
     categories: 'Categories', organisations: 'Organisations', documentTypes: 'Document Type',
     staff: 'Staff', appSettings: 'App Settings', changePassword: 'Change password', logout: 'Logout',
   },
+  theme: { light: 'Light mode', dark: 'Dark mode' },
   auth: {
     emailOrUsername: 'Email or username', codeHint: 'Enter the 6-digit code from your authenticator app',
     login: 'Login', email: 'Email', password: 'Password', remember: 'Remember me',

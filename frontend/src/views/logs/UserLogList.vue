@@ -177,8 +177,7 @@ onMounted(() => load(1))
 </script>
 
 <style scoped>
-.ua-logo { background: #f5b301; color: #222; font-weight: 700; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; }
-.ua-table thead th { background: #6c757d; color: #fff; text-transform: uppercase; font-weight: 500; }
-.purge-bar { background: #f1f1f1; padding: 12px 16px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; color: #777; }
-.json-box { background: #f8f9fa; border: 1px solid #e9ecef; padding: 10px; max-height: 360px; overflow: auto; font-size: 12px; }
+.ua-logo { background: var(--odf-amber-soft); color: var(--odf-amber); font-weight: 700; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
+.purge-bar { background: var(--odf-surface-2); border-top: 1px solid var(--odf-border); padding: 12px 16px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; color: var(--odf-muted); border-radius: 0 0 var(--odf-radius) var(--odf-radius); }
+.json-box { background: var(--odf-surface-2); border: 1px solid var(--odf-border); border-radius: 8px; padding: 10px; max-height: 360px; overflow: auto; font-size: 12px; }
 </style>

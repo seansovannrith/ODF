@@ -1,5 +1,5 @@
 <template>
-  <div class="lg-page">
+  <div class="lg-page" data-bs-theme="light">
     <!-- ===== Left: illustration ===== -->
     <section class="lg-hero d-none d-lg-flex">
       <div class="lg-hero-inner">

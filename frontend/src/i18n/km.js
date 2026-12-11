@@ -2,6 +2,7 @@ export default {
   app: { name: 'ODF', fullName: 'ប្រព័ន្ធលំហូរឯកសារស្ថាប័ន', rights: 'រក្សាសិទ្ធិគ្រប់យ៉ាង។', version: 'ជំនាន់' },
   lang: { km: 'ខ្មែរ', en: 'English', switch: 'ភាសា' },
   menu: {
+    sectionMain: 'ទូទៅ', sectionAdmin: 'ការគ្រប់គ្រង', sectionAccount: 'គណនី', toggle: 'បើក/បិទម៉ឺនុយ',
     permissions: 'សិទ្ធិ', roles: 'តួនាទីប្រព័ន្ធ', userInfos: 'ព័ត៌មានអ្នកប្រើប្រាស់', auditLogs: 'កំណត់ហេតុសវនកម្ម', userLogs: 'សកម្មភាពអ្នកប្រើប្រាស់',
     dashboard: 'ផ្ទាំងគ្រប់គ្រង', documents: 'ឯកសារ', inbox: 'ឯកសាររង់ចាំខ្ញុំ', comments: 'យោបល់',
     userManagement: 'គ្រប់គ្រងអ្នកប្រើប្រាស់', users: 'អ្នកប្រើប្រាស់', userAlerts: 'ការជូនដំណឹង', workflowTemplates: 'គំរូលំហូរការងារ',
@@ -9,6 +10,7 @@ export default {
     categories: 'ប្រភេទ', organisations: 'ស្ថាប័ន', documentTypes: 'ប្រភេទឯកសារ',
     staff: 'បុគ្គលិក', appSettings: 'ការកំណត់កម្មវិធី', changePassword: 'ប្តូរពាក្យសម្ងាត់', logout: 'ចាកចេញ',
   },
+  theme: { light: 'ផ្ទៃភ្លឺ', dark: 'ផ្ទៃងងឹត' },
   auth: {
     emailOrUsername: 'អ៊ីមែល ឬ ឈ្មោះអ្នកប្រើ', codeHint: 'បញ្ចូលលេខកូដ ៦ ខ្ទង់ពីកម្មវិធីផ្ទៀងផ្ទាត់',
     login: 'ចូលប្រើប្រាស់', email: 'អ៊ីមែល', password: 'ពាក្យសម្ងាត់', remember: 'ចងចាំខ្ញុំ',
